@@ -3,8 +3,6 @@ import itertools
 import math
 from collections import deque
 
-import numpy
-
 OBSTACLE = 2  # giá trị chướng ngại vật trong mapgrid
 CHARGING = 1  # trạm sạc
 DIRECTIONS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
@@ -139,11 +137,10 @@ def bfs_distances(mapgrid, source):
 # không đến được thì giá trị là inf
 def distance_matrix(mapgrid, points):
     points = [tuple(p) for p in points]
-    n = len(points)
-    M = numpy.full((n, n), numpy.inf)
+    M = [[math.inf] * len(points) for _ in points]
     for i, a in enumerate(points):
         dist = bfs_distances(mapgrid, a)
         for j, b in enumerate(points):
             if b in dist:
-                M[i, j] = dist[b]
+                M[i][j] = dist[b]
     return M
