@@ -3,8 +3,8 @@ import itertools
 import math
 from collections import deque
 
-OBSTACLE = 2  # giá trị chướng ngại vật trong mapgrid
-CHARGING = 1  # trạm sạc
+OBSTACLE = 2  
+CHARGING = 1  
 DIRECTIONS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
 
@@ -16,8 +16,6 @@ def state_key(state):
         frozenset(state["completed"]),
     )
 
-
-# problem cần có: gennextstate, cost, heuristic, isgoal (giống class DRONE)
 def astar_search(problem, root, key=state_key, max_expansions=1_000_000):
     counter = itertools.count()
     nodes = {key(root): (root, None)}
@@ -134,7 +132,6 @@ def bfs_distances(mapgrid, source):
     return dist
 
 
-# không đến được thì giá trị là inf
 def distance_matrix(mapgrid, points):
     points = [tuple(p) for p in points]
     M = [[math.inf] * len(points) for _ in points]
