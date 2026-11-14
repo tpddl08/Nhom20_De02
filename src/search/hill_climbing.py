@@ -222,4 +222,4 @@ def hill_climbing_search(drone, quay_ve=True, max_iterations=500, random_restart
 
     best_result["order"] = best_result["order"]
     best_result["message"] = "Hoàn thành bằng Hill Climbing."
-    return best_resul
+    return best_result
