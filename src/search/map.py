@@ -2,10 +2,10 @@ import numpy
 import pandas
 
 rf = pandas.read_csv("data/sample/maps.csv")
-selectmap="map01"
+selectmap="map02"
 sampledata = rf[rf["mapid"] == selectmap]
 
-mapsize=20
+mapsize=21
 mapgird = numpy.zeros((mapsize, mapsize), dtype=int)
 
 for i, point in sampledata.iterrows():

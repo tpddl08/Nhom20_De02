@@ -1,7 +1,8 @@
 class DRONE:
-    def __init__(self, start, medicine, battery, mapgird):
+    def __init__(self, start, medicine, battery, mapgird, k=10, p=30):
         self.map = mapgird
-        self.maxbattery = 100
+        self.maxmedicine = k
+        self.maxbattery = p
         self.targets={
             (r,c)
             for r in range(self.map.shape[0])
@@ -49,10 +50,10 @@ class DRONE:
                         "completed": state["completed"].copy()
                     })
 
-        if self.map[row, col] == 1 and state["battery"] < self.maxbattery: #1 là trạm sạc
+        if self.map[row, col] == 1 and (state["battery"] < self.maxbattery or state["medicine"] <self.maxmedicine): #1 là trạm sạc và nạp thuốc
             nextstates.append({
                 "position": state["position"],
-                "medicine": state["medicine"],
+                "medicine": self.maxmedicine, #Thuốc đầy ngay lập tức
                 "battery": self.maxbattery, #Giả định đầy pin ngay lập tức
                 "completed": state["completed"].copy()
             })

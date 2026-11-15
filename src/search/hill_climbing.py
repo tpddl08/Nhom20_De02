@@ -1,4 +1,4 @@
-from astar import distance_matrix
+from astar import distance_matrix, stationlist, simu
 
 
 def hill_climbing_search(drone, quay_ve=True, max_iterations=500, random_restarts=20, seed=42):
@@ -41,89 +41,24 @@ def hill_climbing_search(drone, quay_ve=True, max_iterations=500, random_restart
             "completed": set(drone.rootstate.get("completed", set()))
         }
 
-    # Mỗi ô bệnh cần một đơn vị thuốc; thiếu thuốc thì dừng.
-    if medicine < len(targets):
-        return fail("Không đủ thuốc để xử lý tất cả ô bệnh.")
-
     # Tạo ma trận khoảng cách giữa điểm xuất phát và các ô bệnh.
-    points = [start] + sorted(targets)
+    points = [start] + sorted(targets) + stationlist(drone.map)
     dist = distance_matrix(drone.map, points)
 
     # Ánh xạ mỗi vị trí sang chỉ số tương ứng trong ma trận khoảng cách.
     index_of = {p: i for i, p in enumerate(points)}
-    start_index = index_of[start]
+    stationidx = list(range(len(targets)+1, len(points)))
 
     def evaluate_order(order):
-        """
-        Kiểm tra một thứ tự xử lý các ô bệnh có khả thi hay không.
-        Nếu khả thi, trả về dict chứa thông tin đường đi.
-        """
         order = list(order)
-
-        # Thứ tự phải chứa đủ các ô bệnh, mỗi ô đúng một lần.
         if len(order) != len(targets):
             return None
         if set(order) != targets:
             return None
-
-        current_pos = start
-        current_battery = battery
-        current_medicine = medicine
-        total_distance = 0
-        route = [start]
-        visited = set()
-
-        # Mô phỏng drone đi lần lượt đến từng ô trong thứ tự.
-        for cell in order:
-            from_idx = index_of[current_pos]
-            to_idx = index_of[cell]
-
-            # Không có đường đi giữa hai điểm.
-            if dist[from_idx][to_idx] == float("inf"):
-                return None
-
-            # Không đủ pin để đi đến ô bệnh tiếp theo.
-            if current_battery < dist[from_idx][to_idx]:
-                return None
-
-            # Cập nhật pin, quãng đường và vị trí sau khi di chuyển.
-            current_battery -= dist[from_idx][to_idx]
-            total_distance += dist[from_idx][to_idx]
-            current_pos = cell
-            route.append(cell)
-
-            # Dùng một đơn vị thuốc để xử lý ô bệnh.
-            if current_medicine <= 0:
-                return None
-            current_medicine -= 1
-            visited.add(cell)
-
-        # Nếu được yêu cầu, kiểm tra khả năng quay về điểm xuất phát.
-        if quay_ve and current_pos != start:
-            from_idx = index_of[current_pos]
-            to_idx = start_index
-
-            if dist[from_idx][to_idx] == float("inf"):
-                return None
-
-            if current_battery < dist[from_idx][to_idx]:
-                return None
-
-            current_battery -= dist[from_idx][to_idx]
-            total_distance += dist[from_idx][to_idx]
-            route.append(start)
-
-        # Trả về thông tin của thứ tự nếu mô phỏng thành công.
-        return {
-            "success": True,
-            "message": "Hoàn thành.",
-            "order": route,
-            "distance": total_distance,
-            "position": current_pos,
-            "battery": current_battery,
-            "medicine": current_medicine,
-            "completed": visited
-        }
+        
+        kq = simu([index_of[c] for c in order], points, dist, stationidx,
+                      drone.maxbattery, drone.maxmedicine, battery, medicine, quay_ve)
+        return kq if kq["success"] else None
 
     # Bộ sinh số giả ngẫu nhiên (LCG), không cần import thư viện random.
     lcg_state = [seed]
@@ -146,7 +81,7 @@ def hill_climbing_search(drone, quay_ve=True, max_iterations=500, random_restart
             # Chỉ chọn những ô có thể đến được với lượng pin hiện tại.
             for cell in remaining:
                 dist_value = dist[index_of[current_pos]][index_of[cell]]
-                if dist_value != float("inf") and current_battery >= dist_value:
+                if dist_value != float("inf"):
                     choices.append((dist_value, cell))
 
             # Không còn ô nào có thể đến được.
@@ -171,7 +106,6 @@ def hill_climbing_search(drone, quay_ve=True, max_iterations=500, random_restart
         return order
 
     best_result = None
-    best_order = None
 
     # Thử nhiều thứ tự ban đầu để tăng cơ hội tìm được kết quả tốt hơn.
     for restart in range(random_restarts):

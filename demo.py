@@ -1,0 +1,29 @@
+import sys
+import time
+
+sys.path.insert(0, "src/search")
+from map import mapgird
+from drone import DRONE
+from astar import astar_search
+from greedy import greedy_search
+from beam import beam_search
+from hill_climbing import hill_climbing_search
+import time
+
+#CHỨC NĂNG 1
+#Khởi tạo Drone
+drone = DRONE(
+    start=(0, 0),
+    medicine=10,
+    battery=30,
+    mapgird=mapgird
+)
+
+print(f"{'Thuật toán':<20}{'Trạng thái':<20}{'Quãng đường':<20}{'Số lần nạp':<20}{'Thời gian(s)':<20}")
+for name, fn in [("Leo đồi", hill_climbing_search),("Tham lam", greedy_search), ("Beam", beam_search)]:
+    t0 = time.perf_counter()
+    kq = fn(drone)
+    tg = time.perf_counter() - t0
+    print(f"{name:<20}{str(kq['success']):<20}{kq['distance']:<20}{kq.get('refilltime', 0):<20}{tg:<20.4f}")
+
+#CHỨC NĂNG 2

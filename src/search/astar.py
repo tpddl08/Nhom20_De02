@@ -176,10 +176,87 @@ def distance_matrix(mapgrid, points):
     M = [[float("inf")] * len(points) for _ in points]
 
     for i, a in enumerate(points):
-        dist = bfs_distances(mapgrid, a)
-
         for j, b in enumerate(points):
-            if b in dist:
-                M[i][j] = dist[b]
-
+            if i==j:
+                M[i][j] = 0
+                continue
+            path = grid_astar(mapgrid,a,b)
+            if path is not None:
+                M[i][j] = len(path) - 1
     return M
+
+def stationlist(mapgrid):
+    return sorted(
+        (r, c)
+        for r in range(mapgrid.shape[0])
+        for c in range(mapgrid.shape[1])
+        if mapgrid[r, c] == CHARGING
+    )
+
+
+def simu(order,points, M, tram, p, k, battery, medicine, goback=True):
+    position, sum, refill = 0, 0, 0
+    route = [0]
+    dones = []
+
+    def visitstation():
+        nonlocal position, sum, refill, battery, medicine
+        cand = [(M[position][s], s) for s in tram if M[position][s] <= battery]
+        if not cand:
+            return False
+        d, s = min(cand)
+        sum += d
+        position = s
+        route.append(s)
+        battery, medicine = p, k
+        refill += 1
+        return True
+
+    def goto(goal, check=True, ve=False):
+        nonlocal position, sum, battery
+        d = M[position][goal]
+        thieu = d > battery
+        ket = False
+
+        if not thieu and check and (battery < p or medicine < k):
+            con_lai = battery - d
+            ket = not (any(M[goal][s] <= con_lai for s in tram)
+                       or (ve and M[goal][0] <= con_lai))
+
+        if thieu or ket:
+            if visitstation():
+                d = M[position][goal]
+                if d > battery:
+                    return False
+            elif thieu:
+                return False
+
+        sum += d
+        battery -= d
+        position = goal
+        route.append(goal)
+        return True
+
+    ok = True
+    for i in order:
+        cuoi = (i == order[-1])
+        if (medicine <= 0 and not visitstation()) or not goto(i, check=(not cuoi or goback), ve=(cuoi and goback)):
+            ok = False
+            break
+        medicine -= 1
+        dones.append(i)
+
+    if ok and goback and position != 0:
+        ok = goto(0, check=False)
+
+    return {
+        "success": ok,
+        "message": "Hoàn thành" if ok else "Không đủ pin hoặc thuốc hoặc không đến được ô",
+        "order": [points[i] for i in route],
+        "distance": sum,
+        "position": points[position],
+        "battery": battery,
+        "medicine": medicine,
+        "completed": {points[i] for i in dones},
+        "refilltime": refill,
+    }
