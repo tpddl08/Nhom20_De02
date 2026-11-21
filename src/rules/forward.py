@@ -1,9 +1,8 @@
+from rules import tap_luat
 def forward_chaining(su_kien, tap_luat):
     # Sao chép để không thay đổi dữ liệu đầu vào
     cac_su_kien = set(su_kien)
-
-    ket_luan_moi = set()
-    luat_da_dung = []
+    diemlist={}
 
     co_thay_doi = True
 
@@ -11,24 +10,39 @@ def forward_chaining(su_kien, tap_luat):
         co_thay_doi = False
 
         for luat in tap_luat:
-            # Kiểm tra đã có đủ điều kiện của luật chưa
-            du_dieu_kien = all(
-                dieu_kien in cac_su_kien
-                for dieu_kien in luat["dieu_kien"]
-            )
+            diem=0
+            for thuoc_tinh, gia_tri in cac_su_kien:
+                if thuoc_tinh not in luat:
+                    continue
 
-            ket_luan = luat["ket_luan"]
+                if isinstance(luat[thuoc_tinh], list):
+                    if gia_tri in luat[thuoc_tinh]:
+                        diem+=1
+                else:
+                    if gia_tri == luat[thuoc_tinh]:
+                        diem+=1
 
-            # Chỉ bổ sung khi kết luận chưa có
-            if du_dieu_kien and ket_luan not in cac_su_kien:
-                cac_su_kien.add(ket_luan)
-                ket_luan_moi.add(ket_luan)
-                luat_da_dung.append(luat["ten"])
+            if diem > diemlist.get(luat["benh_nghi_ngo"], 0):
+                diemlist[luat["benh_nghi_ngo"]] = diem
 
-                co_thay_doi = True
+    top3=sorted(
+        diemlist.items(),
+        key=lambda item:item[1],
+        reverse=True
+    )[:3]
 
-    return {
-        "su_kien": cac_su_kien,
-        "ket_luan_moi": ket_luan_moi,
-        "luat_da_dung": luat_da_dung
+    return top3
+
+if __name__ == "__main__":
+    su_kien = {
+        ("hinh_dang", "hình tròn"),
+        ("mau_vet_benh", "nâu"),
+        ("vi_tri_tren_la", "phiến lá"),
+        ("thoi_tiet", "độ ẩm cao"),
+        ("giai_doan_sinh_truong", None)
     }
+
+    kq = forward_chaining(su_kien, tap_luat)
+
+    print("Kết luận:", kq)
+
