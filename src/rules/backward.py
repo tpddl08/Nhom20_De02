@@ -1,3 +1,12 @@
+from rules import tap_luat
+cac_thuoc_tinh = [
+    "hinh_dang",
+    "mau_vet_benh",
+    "vi_tri_tren_la",
+    "thoi_tiet",
+    "giai_doan_sinh_truong"
+]
+
 def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
     if cache is None:
         cache = {}
@@ -7,49 +16,53 @@ def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
     if muc_tieu in cache:
         return cache[muc_tieu]
 
-    if muc_tieu in su_kien:
-        print("Đã có sự kiện:", muc_tieu)
-        cache[muc_tieu] = True
-        return True
-
     if muc_tieu in dang_xet:
         return False
 
     dang_xet.add(muc_tieu)
-    print("Đang tìm mục tiêu:", muc_tieu)
-
+    dem=0
     ket_qua = False
     for luat in tap_luat:
-        if luat["ket_luan"] != muc_tieu:
-            continue
-
-        print("Áp dụng:", luat["ten"])
-        if all(backward_chaining(dk, su_kien, tap_luat, cache, dang_xet)
-               for dk in luat["dieu_kien"]):
-            print("Kết luận:", muc_tieu)
-            ket_qua = True
+        if luat["benh_nghi_ngo"].lower() != muc_tieu:
+            print(f"{muc_tieu} không tồn tại trong cơ sở dữ liệu!")
             break
+
+        for thuoc_tinh in cac_thuoc_tinh:
+            gia_tri_luat = luat[thuoc_tinh].lower()
+
+            hoi = input(
+                f"Nhập {thuoc_tinh} của cây lúa: "
+            ).lower()
+
+            if hoi.lower() in ["không biết",""]:
+                continue
+
+            if hoi == gia_tri_luat:
+                dem+=1
+
+    if(dem>2):
+        ket_qua = True
 
     dang_xet.discard(muc_tieu)
     cache[muc_tieu] = ket_qua
-    return ket_qua
+
+    return ket_qua, dem
 
 
 if __name__ == "__main__":
-    su_kien = {"la_co_diem_nau", "do_am_cao", "giai_doan_de_nhanh"}
+    su_kien = set()
+    print("SUY DIỄN LÙI")
+    muc_tieu = input("Bệnh cần hỏi: ").lower()
+    ket_qua,dem = backward_chaining(muc_tieu, su_kien, tap_luat)
 
-    tap_luat = [
-        {"ten": "Luật 1",
-         "dieu_kien": ["la_co_diem_nau", "do_am_cao"],
-         "ket_luan": "nghi_benh_dao_on"},
-        {"ten": "Luật 2",
-         "dieu_kien": ["nghi_benh_dao_on", "giai_doan_de_nhanh"],
-         "ket_luan": "nguy_co_benh_dao_on"},
-    ]
+    if(ket_qua):
+        print (f"Cây có nguy cơ mắc {muc_tieu}, có {dem}/5 khả năng")
+    else:
+        print (f"Cây có khả năng mắc {muc_tieu} thấp, có {dem}/5 khả năng")
 
-    muc_tieu = "nguy_co_benh_dao_on"
-    print("===== SUY DIỄN LÙI =====")
-    ket_qua = backward_chaining(muc_tieu, su_kien, tap_luat)
-    print("\n===== KẾT QUẢ =====")
-    print("Có cơ sở chứng minh mục tiêu." if ket_qua
-          else "Không đủ cơ sở chứng minh mục tiêu.")
+    for benh in tap_luat:
+        if benh["benh_nghi_ngo"].lower()==muc_tieu:
+            for thuoc_tinh in cac_thuoc_tinh:
+                print(f"{muc_tieu} có {benh[thuoc_tinh]}")
+            break
+
