@@ -14,21 +14,21 @@ def tao_cpd():
                           state_names={"DoAm": ["Thap", "Cao"]})
     cpd_nhietdo = TabularCPD("NhietDo", 2, [[0.5], [0.5]],
                              state_names={"NhietDo": ["KhongThichHop", "ThichHop"]})
-    cpd_luongdam = TabularCPD("LuongDam", 2, [[0.7], [0.3]],
-                              state_names={"LuongDam": ["Vua", "Thua"]})
+    cpd_giaidoan = TabularCPD("GiaiDoanSinhTruong", 2, [[0.6], [0.4]],
+                              state_names={"GiaiDoanSinhTruong": ["Khac", "DeNhanh_Tro"]})
 
-    # P(BenhDaoOn | DoAm, NhietDo, LuongDam): 8 cột = 2*2*2 tổ hợp
-    # Thứ tự cột: (Thap,KTH,Vua) (Thap,KTH,Thua) (Thap,TH,Vua) (Thap,TH,Thua)
-    #             (Cao,KTH,Vua)  (Cao,KTH,Thua)  (Cao,TH,Vua)  (Cao,TH,Thua)
+    # P(BenhDaoOn | DoAm, NhietDo, GiaiDoanSinhTruong): 8 cột = 2*2*2 tổ hợp
+    # Thứ tự cột: (Thap,KTH,Khac) (Thap,KTH,DeNhanh_Tro) (Thap,TH,Khac) (Thap,TH,DeNhanh_Tro)
+    #             (Cao,KTH,Khac)  (Cao,KTH,DeNhanh_Tro)  (Cao,TH,Khac)  (Cao,TH,DeNhanh_Tro)
     p_co = [0.02, 0.05, 0.05, 0.12, 0.10, 0.20, 0.35, 0.65]
     p_khong = [round(1 - p, 2) for p in p_co]
     cpd_benh = TabularCPD(
         "BenhDaoOn", 2, [p_khong, p_co],
-        evidence=["DoAm", "NhietDo", "LuongDam"], evidence_card=[2, 2, 2],
+        evidence=["DoAm", "NhietDo", "GiaiDoanSinhTruong"], evidence_card=[2, 2, 2],
         state_names={"BenhDaoOn": ["Khong", "Co"],
                      "DoAm": ["Thap", "Cao"],
                      "NhietDo": ["KhongThichHop", "ThichHop"],
-                     "LuongDam": ["Vua", "Thua"]})
+                     "GiaiDoanSinhTruong": ["Khac", "DeNhanh_Tro"]})
 
     # P(TrieuChung | BenhDaoOn): cột 0 = không bệnh, cột 1 = có bệnh
     cpd_trieuchung = TabularCPD(
@@ -37,7 +37,7 @@ def tao_cpd():
         state_names={"TrieuChung": ["Khong", "Co"],
                      "BenhDaoOn": ["Khong", "Co"]})
 
-    return [cpd_doam, cpd_nhietdo, cpd_luongdam, cpd_benh, cpd_trieuchung]
+    return [cpd_doam, cpd_nhietdo, cpd_giaidoan, cpd_benh, cpd_trieuchung]
 
 # 2. TRUY VẤN XÁC SUẤT HẬU NGHIỆM
 
@@ -52,7 +52,7 @@ def truy_van(suy_dien, bang_chung, mo_ta):
 def main():
     # Mạng chỉ dựng đủ để truy vấn (nếu dùng mạng của Tài thì thay ở đây)
     mang = BayesNet([("DoAm", "BenhDaoOn"), ("NhietDo", "BenhDaoOn"),
-                     ("LuongDam", "BenhDaoOn"), ("BenhDaoOn", "TrieuChung")])
+                     ("GiaiDoanSinhTruong", "BenhDaoOn"), ("BenhDaoOn", "TrieuChung")])
     mang.add_cpds(*tao_cpd())
     assert mang.check_model()
 
