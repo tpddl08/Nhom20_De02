@@ -1,5 +1,5 @@
 #AI-assisted: Claude
-#Mục đích dùng: Chuyển từ cấu trúc if else cũ của tập luật sang json
+#Mục đích dùng: Chuyển từ cấu trúc câu điều kiện cũ của tập luật sang json
 
 tap_luat=[
     #1
@@ -114,9 +114,9 @@ tap_luat=[
     },
     #11
     {
-        "hinh_dang": ["đốm to", "không định hình", "dài 0,5-1,5 cm", "bao quanh"],
+        "hinh_dang": ["đốm to", "dài 0,5-1,5 cm", "bao quanh"],
         "mau_vet_benh": ["nâu", "xám"],
-        "vi_tri_tren_la": "bẹ lá đòng",
+        "vi_tri_tren_la": "bẹ lá",
         "thoi_tiet": ["mưa nhiều", "độ ẩm cao", "nhiệt độ 25-30 độ c"],
         "giai_doan_sinh_truong": ["đẻ nhánh đến đòng trỗ", "nặng cuối sinh trưởng"],
         "benh_nghi_ngo": "Bệnh Thối bẹ",
@@ -125,112 +125,125 @@ tap_luat=[
     },
     #12
     {
-        "hinh_dang": ["khối bào tử hơi tròn", "lớn dần tới khoảng 1 cm", "bao phủ cả hạt lúa"],
-        "mau_vet_benh": ["vàng", "sau chuyển da cam", "lớp ngoài xanh đậm"],
-        "vi_tri_tren_la": "hạt lúa (giữa 2 vỏ trấu)",
-        "thoi_tiet": ["ẩm độ không khí cao", "ruộng bón nhiều phân"],
-        "giai_doan_sinh_truong": "đòng già đến trỗ",
-        "benh_nghi_ngo": "Bệnh Hoa cúc",
-        "khuyen_nghi_xu_ly": "Tài liệu không nêu biện pháp riêng; ruộng bón nhiều phân, ẩm độ cao dễ nhiễm nên cần bón phân hợp lý, tránh bón thừa",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 61-62"
+        "hinh_dang": "tàn lụi",
+        "mau_vet_benh": "vàng da cam",
+        "vi_tri_tren_la": "phiến lá",
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "không xác định",
+        "benh_nghi_ngo": "Bệnh Vàng lá Tungro",
+        "khuyen_nghi_xu_ly": "Chọn giống chống bệnh, dự báo và diệt rầy xanh đuôi đen, gieo xạ đồng loạt né rầy, diệt cỏ dại và nơi rầy trú ngụ; cây đã bệnh thì làm cỏ sục bùn, bón thêm kali, ít đạm",
+        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 72-76"
     },
     #13
     {
-        "hinh_dang": ["bột bào tử đen trào ra dọc mép 2 vỏ trấu", "vỏ trấu hở", "nhô khối bào tử hình cựa gà"],
-        "mau_vet_benh": "đen",
-        "vi_tri_tren_la": "hạt lúa",
-        "thoi_tiet": ["bón nhiều đạm", "mưa phùn", "ẩm độ cao", "nhiệt độ 25-30 độ c"],
-        "giai_doan_sinh_truong": "trỗ bông (dễ thấy khi lúa chín)",
-        "benh_nghi_ngo": "Bệnh Than đen",
-        "khuyen_nghi_xu_ly": "Tài liệu không nêu biện pháp riêng; bệnh nặng khi bón nhiều đạm, ẩm độ cao lúc trỗ nên cần bón phân cân đối, không bón thừa đạm",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 62-63"
+        "hinh_dang": "vô định hình",
+        "mau_vet_benh": ["vàng", "vàng da cam"],
+        "vi_tri_tren_la": "toàn lá",
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "không xác định",
+        "benh_nghi_ngo": "Bệnh Vàng lá di động",
+        "khuyen_nghi_xu_ly": "Chọn giống chống bệnh, dự báo và diệt côn trùng môi giới, diệt cỏ dại sớm trước mùa bệnh; cây đã bệnh thì làm cỏ sục bùn, bón thêm kali, ít đạm",
+        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 74-76"
     },
     #14
     {
-        "hinh_dang": ["hạt lép lửng", "thối", "có đường nâu cắt ngang vỏ hạt", "bông đứng thẳng"],
-        "mau_vet_benh": ["vàng nhạt đến nâu", "nâu đỏ nhạt"],
-        "vi_tri_tren_la": ["vỏ trấu", "hạt lúa"],
-        "thoi_tiet": ["nhiệt độ 25-32 độ c", "ẩm độ cao", "nóng ẩm nhiều"],
-        "giai_doan_sinh_truong": ["sau trỗ khoảng 5 ngày", "rõ ở chín sữa"],
-        "benh_nghi_ngo": "Bệnh Thối đen lép hạt",
-        "khuyen_nghi_xu_ly": "Sấy hạt giống 65 độ C trong 6 ngày, chọn hạt từ ruộng không bệnh, dùng giống chống chịu, điều chỉnh thời vụ tránh trỗ lúc nóng ẩm, bón NPK cân đối, không bón đạm muộn trước và sau trỗ 5-10 ngày",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 69-72"
+        "hinh_dang": ["lá ngắn", "lá vàng", "cây lùn"],
+        "mau_vet_benh": ["vàng nhạt", "vàng cam"],
+        "vi_tri_tren_la": ["chóp lá", "phiến lá"],
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "mọi giai đoạn",
+        "benh_nghi_ngo": "Bệnh Vàng lùn",
+        "khuyen_nghi_xu_ly": "Gieo sạ đồng loạt né rầy, vệ sinh đồng ruộng, quản lý rầy nâu, nhổ tiêu hủy cây bệnh và sử dụng giống khỏe",
+        "nguon": "SỔ TAY HƯỚNG DẪN PHÒNG TRỪ RẦY NÂU, BỆNH VÀNG LÙN, LÙN XOẮN LÁ HẠI LÚA, trang 24-26"
     },
     #15
     {
-        "hinh_dang": ["lá biến vàng", "cây yếu ớt", "tàn lụi"],
-        "mau_vet_benh": "vàng đến vàng da cam (vàng đỏ, lá đỏ)",
-        "vi_tri_tren_la": "phiến lá",
-        "thoi_tiet": "có rầy xanh đuôi đen truyền bệnh",
-        "giai_doan_sinh_truong": "không nêu trong tài liệu",
-        "benh_nghi_ngo": "Bệnh Vàng lá Tungro",
-        "khuyen_nghi_xu_ly": "Chọn giống chống bệnh, dự báo và diệt rầy xanh đuôi đen, gieo xạ đồng loạt né rầy, diệt cỏ dại và nơi rầy trú ngụ; cây đã bệnh thì làm cỏ sục bùn, bón thêm kali, ít đạm",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 72-73 và 75-76"
+        "hinh_dang": "loang lổ",
+        "mau_vet_benh": "xám xanh",
+        "vi_tri_tren_la": "toàn lá",
+        "thoi_tiet": ["nóng ẩm", "nhiều sương", "mưa dầm"],
+        "giai_doan_sinh_truong": "không xác định",
+        "benh_nghi_ngo": "Bệnh Đốm vằn",
+        "khuyen_nghi_xu_ly": "Có thể phòng trị bằng cách sử dụng 1 trong các loại thuốc như: Validamicin, Anvil, Opus, Monceren, Tilt super,...",
+        "nguon": "TÀI LIỆU HƯỚNG DẪN KỸ THUẬT NUÔI TÔM SÚ - LÚA (2013), trang 68-69"
     },
     #16
     {
-        "hinh_dang": ["biến vàng ở lá già và lá trưởng thành", "ít thể hiện triệu chứng toàn cây"],
-        "mau_vet_benh": ["vàng", "vàng da cam"],
-        "vi_tri_tren_la": ["lá già", "lá trưởng thành"],
-        "thoi_tiet": "không nêu trong tài liệu",
-        "giai_doan_sinh_truong": "không nêu trong tài liệu",
-        "benh_nghi_ngo": "Bệnh Vàng lá di động",
-        "khuyen_nghi_xu_ly": "Chọn giống chống bệnh, dự báo và diệt côn trùng môi giới, diệt cỏ dại sớm trước mùa bệnh; cây đã bệnh thì làm cỏ sục bùn, bón thêm kali, ít đạm",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 74 và 75-76"
+        "hinh_dang": ["đường sọc", "lá cuốn"],
+        "mau_vet_benh": ["bạc", "xám", "vàng đỏ"],
+        "vi_tri_tren_la": ["phiến lá", "ngọn lá"],
+        "thoi_tiet": ["khô hạn", "nhiệt độ cao"],
+        "giai_doan_sinh_truong": "5-15 ngày sau khi sạ",
+        "benh_nghi_ngo": "Bù lạch",
+        "khuyen_nghi_xu_ly": "Giữ nước trên ruộng ở độ sâu hợp lý. Khi mật số tăng cao có thể sử dụng 1 trong các loại thuốc sau: Silsau, Confi dor, Actara,...",
+        "nguon": "TÀI LIỆU HƯỚNG DẪN KỸ THUẬT NUÔI TÔM SÚ - LÚA (2013),trang 66-67"
     },
     #17
     {
-        "hinh_dang": ["vết úng nước ở gốc thân", "sau thối mềm", "cây yếu", "dễ đổ ngã", "ít dảnh"],
-        "mau_vet_benh": "vết úng nước",
-        "vi_tri_tren_la": ["gốc thân", "rễ"],
-        "thoi_tiet": ["ruộng ngập", "thoát nước kém", "nhiệt độ cao", "đất yếm khí"],
-        "giai_doan_sinh_truong": "cây có thể chết trước khi vào chắc",
-        "benh_nghi_ngo": "Bệnh Thối gốc",
-        "khuyen_nghi_xu_ly": "Tránh ruộng ngập, thoát nước kém; thực khuẩn thể (phage) nồng độ 10^7-10^8 pfu/ml cho hiệu quả giảm bệnh trong nhà lưới (chưa kiểm chứng ngoài đồng)",
-        "nguon": "Jefferson et al. (2026), Cogent Food & Agriculture, 12:1, 2610015, trang 3. Trần Hưng Minh và ctv (2016), Tạp chí Khoa học Trường Đại học Cần Thơ, Số chuyên đề Nông nghiệp (3), trang 185-192"
+        "hinh_dang": ["úa", "khô"],
+        "mau_vet_benh": ["vàng", "khô"],
+        "vi_tri_tren_la": ["phiến lá", "toàn cây"],
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "mọi giai đoạn",
+        "benh_nghi_ngo": "Rầy nâu",
+        "khuyen_nghi_xu_ly": "Khi mật số rầy tăng cao có thể sử dụng một trong các loại thuốc đặc trị như: Bassa, Actara, Penalty Gold, Map-Judo, Chess, Nomida,...",
+        "nguon": "TÀI LIỆU HƯỚNG DẪN KỸ THUẬT NUÔI TÔM SÚ - LÚA (2013), trang 67"
     },
     #18
     {
-        "hinh_dang": ["rễ thối đen", "cây cằn cọc", "đẻ ít", "lụi chết từng chòm"],
-        "mau_vet_benh": ["chót lá vàng dần", "nâu đỏ", "khô đỏ", "rễ đen"],
-        "vi_tri_tren_la": ["rễ", "chót lá", "lá già", "lá gốc"],
-        "thoi_tiet": ["đất chua", "trũng", "ngập úng", "đất thiếu oxy", "mùa hè oi nóng"],
-        "giai_doan_sinh_truong": "2-3 tuần sau cấy",
-        "benh_nghi_ngo": "Bệnh Nghẹt rễ",
-        "khuyen_nghi_xu_ly": "Tháo cạn nước, phơi ruộng, làm cỏ sục bùn nhiều lần, bón vôi cải tạo đất chua, chỉ bón phân chuồng hoai mục, bón urê kết hợp lân và kali",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 81-82"
+        "hinh_dang": ["cuốn chiều dọc", "cuốn thành ống"],
+        "mau_vet_benh": ["trắng bạc"],
+        "vi_tri_tren_la": "phiến lá",
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "giai đoạn làm đòng",
+        "benh_nghi_ngo": "Sâu cuốn lá",
+        "khuyen_nghi_xu_ly": "Khi mật số sâu tăng cao có thể sử dụng một trong các loại thuốc đặc trị như: Kinalux, Karate, Cyperan, Regent (xanh),...",
+        "nguon": "TÀI LIỆU HƯỚNG DẪN KỸ THUẬT NUÔI TÔM SÚ - LÚA (2013), trang 67"
     },
     #19
     {
-        "hinh_dang": ["rễ thối", "đẻ nhánh ít", "giảm chồi gốc", "trổ chậm tới 14 ngày"],
-        "mau_vet_benh": ["rễ vàng nâu", "cây vàng"],
-        "vi_tri_tren_la": "rễ",
-        "thoi_tiet": ["đất ẩm", "lan qua nước tưới", "không tồn tại lâu trong đất ngập úng"],
-        "giai_doan_sinh_truong": ["sớm", "mật độ cao nhất từ giữa đẻ nhánh đến trỗ"],
-        "benh_nghi_ngo": "Bệnh Tuyến trùng hại rễ lúa",
-        "khuyen_nghi_xu_ly": "Luân canh cây không phải ký chủ (đậu tương, khoai lang, hành tỏi...), dùng giống chống tuyến trùng, tránh ứ đọng nước, giữ ruộng thoáng; thuốc hóa học chỉ dùng ở ruộng mạ, trước cấy hoặc thấm hạt trước gieo",
-        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 76-79"
+        "hinh_dang": ["vết cắn", "cuốn thành phao"],
+        "mau_vet_benh": "mất màu",
+        "vi_tri_tren_la": "phiến lá",
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "lúa non",
+        "benh_nghi_ngo": "Sâu phao",
+        "khuyen_nghi_xu_ly": "Thả vịt, cá nuôi vào ruộng để ăn sâu. Cho nước vào ngập đọt lúa, các phao có sâu sẽ được gió lùa xuống dưới gió, vớt bỏ. Sau đó tháo nước ra. Khi mật số cao, có thể trị bằng cách phun một trong các loại thuốc như: Kinalux, Karate, Cyperan, Angun, Silsau,...",
+        "nguon": "TÀI LIỆU HƯỚNG DẪN KỸ THUẬT NUÔI TÔM SÚ - LÚA (2013), trang 68"
     },
     #20
     {
-        "hinh_dang": ["vết nâu kéo dài dọc bẹ lá", "bông trỗ không thoát một phần", "hạt lép", "nhẹ"],
-        "mau_vet_benh": "nâu",
-        "vi_tri_tren_la": ["bẹ lá", "bông đang phát triển"],
-        "thoi_tiet": ["mát", "mưa ẩm", "vùng mưa nhiều và vùng cao"],
-        "giai_doan_sinh_truong": "làm đòng đến trỗ",
-        "benh_nghi_ngo": "Bệnh Thối nâu bẹ",
-        "khuyen_nghi_xu_ly": "Tài liệu không nêu biện pháp cụ thể; chỉ nhấn mạnh theo dõi và quản lý tổng hợp, mầm bệnh có trên hạt giống nên cần kiểm tra hạt giống",
-        "nguon": "Jefferson et al. (2026), Cogent Food & Agriculture, 12:1, 2610015, trang 4. TẠP CHÍ KHOA HỌC TRƯỜNG ĐẠI HỌC CẦN THƠ, Tập 54, Số 1B (2018), trang 61-68"
+        "hinh_dang": ["đốm nhỏ hình", "bán nguyệt"],
+        "mau_vet_benh": "vàng cam",
+        "vi_tri_tren_la": ["phiến lá","bẹ lá"],
+        "thoi_tiet": "không xác định",
+        "giai_doan_sinh_truong": "Từ 7-10 ngày trước trổ đến thu hoạch",
+        "benh_nghi_ngo": "Bệnh Vàng lá chín sớm",
+        "khuyen_nghi_xu_ly": "Sử dụng giống cứng cây, tán lá thẳng, vệ sinh rơm rạ sau thu hoạch, bón NPK cân đối, tránh thừa đạm. Phun chế phẩm EMINA-P định kỳ 15-20 ngày/lần phòng trừ bệnh",
+        "nguon": "QUY TRÌNH KỸ THUẬT TRỒNG LÚA, trang 18-19"
     },
     #21
     {
-        "hinh_dang": "sọc hẹp trên lá và bẹ lá",
-        "mau_vet_benh": "nâu nhạt",
-        "vi_tri_tren_la": ["lá", "bẹ lá"],
-        "thoi_tiet": ["ấm", "ẩm ở vườn mạ"],
-        "giai_doan_sinh_truong": ["mạ", "đầu vụ"],
-        "benh_nghi_ngo": "Bệnh Sọc nâu vi khuẩn",
-        "khuyen_nghi_xu_ly": "Tài liệu không nêu biện pháp cụ thể; nguồn lây ban đầu là hạt giống và luống mạ nhiễm bệnh nên cần dùng hạt giống, luống mạ sạch",
-        "nguon": "Jefferson et al. (2026), Cogent Food & Agriculture, 12:1, 2610015, trang 3. TẠP CHÍ KHOA HỌC TRƯỜNG ĐẠI HỌC CẦN THƠ, Tập 54, Số 1B (2018), trang 61-68"
-    }
+        "hinh_dang": ["khô","cằn cọc"],
+        "mau_vet_benh": ["vàng", "nâu đỏ"],
+        "vi_tri_tren_la": ["chóp lá", "toàn lá"],
+        "thoi_tiet": "Không xác định",
+        "giai_doan_sinh_truong": "sau cấy khoảng 2-3 tuần",
+        "benh_nghi_ngo": "Bệnh Nghẹt rễ lúa",
+        "khuyen_nghi_xu_ly": "Tháo cạn nước khi chớm bệnh, làm cỏ sục bùn, cải tạo đất, bón vôi và chỉ sử dụng phân hữu cơ đã hoai mục",
+        "nguon": "TÀI LIỆU BỒI DƯỠNG CHUYÊN MÔN THUỐC BẢO VỆ THỰC VẬT(2016), Phụ lục 5, trang 81-82"
+    },
+    #22
+    {
+        "hinh_dang": "cháy khô",
+        "mau_vet_benh": ["vàng nhạt", "vàng"],
+        "vi_tri_tren_la": ["phiến lá", "chóp lá"],
+        "thoi_tiet": "khô hạn",
+        "giai_doan_sinh_truong": ["mạ", "đẻ nhánh"],
+        "benh_nghi_ngo": "Bệnh Bướu rễ lúa do tuyến trùng",
+        "khuyen_nghi_xu_ly": "Giữ nước trong ruộng, tránh khô hạn kéo dài, vệ sinh đồng ruộng và cải thiện điều kiện đất. Bón vôi với lượng từ 20-25kg/sào để giảm độ chua cho ruộng",
+        "nguon": "Thông tin Khuyến nông Việt Nam, số 05/2017, trang 22-23"
+    },
+
 ]
+
