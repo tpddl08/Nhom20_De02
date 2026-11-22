@@ -4,7 +4,8 @@ cac_thuoc_tinh = [
     "mau_vet_benh",
     "vi_tri_tren_la",
     "thoi_tiet",
-    "giai_doan_sinh_truong"
+    "giai_doan_sinh_truong",
+    "khuyen_nghi_xu_ly"
 ]
 
 def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
@@ -24,17 +25,18 @@ def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
     ket_qua = False
     for luat in tap_luat:
         if luat["benh_nghi_ngo"].lower() != muc_tieu:
-            print(f"{muc_tieu} không tồn tại trong cơ sở dữ liệu!")
-            break
+            continue
 
         for thuoc_tinh in cac_thuoc_tinh:
-            gia_tri_luat = luat[thuoc_tinh].lower()
+            if thuoc_tinh == "khuyen_nghi_xu_ly":
+                continue
+            gia_tri_luat = luat[thuoc_tinh]
 
             hoi = input(
                 f"Nhập {thuoc_tinh} của cây lúa: "
             ).lower()
 
-            if hoi.lower() in ["không biết",""]:
+            if hoi.lower() in ["không xác định",""]:
                 continue
 
             if hoi == gia_tri_luat:
@@ -49,20 +51,22 @@ def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
     return ket_qua, dem
 
 
-if __name__ == "__main__":
-    su_kien = set()
-    print("SUY DIỄN LÙI")
-    muc_tieu = input("Bệnh cần hỏi: ").lower()
-    ket_qua,dem = backward_chaining(muc_tieu, su_kien, tap_luat)
+print("SUY DIỄN LÙI")
+su_kien = set()
+muc_tieu = input("Bệnh cần hỏi: ").lower()
+ket_qua,dem = backward_chaining(muc_tieu, su_kien, tap_luat)
 
-    if(ket_qua):
-        print (f"Cây có nguy cơ mắc {muc_tieu}, có {dem}/5 khả năng")
-    else:
-        print (f"Cây có khả năng mắc {muc_tieu} thấp, có {dem}/5 khả năng")
+if(ket_qua):
+    print (f"Cây có nguy cơ mắc {muc_tieu}, có {dem}/5 khả năng")
+else:
+    print (f"Cây có khả năng mắc {muc_tieu} thấp, có {dem}/5 khả năng")
 
-    for benh in tap_luat:
-        if benh["benh_nghi_ngo"].lower()==muc_tieu:
-            for thuoc_tinh in cac_thuoc_tinh:
+for benh in tap_luat:
+    if benh["benh_nghi_ngo"].lower()==muc_tieu:
+        for thuoc_tinh in cac_thuoc_tinh:
+            if thuoc_tinh=="khuyen_nghi_xu_ly":
+                print(f"Khuyến nghị xử lý {muc_tieu}: {benh[thuoc_tinh]}")
+            else:
                 print(f"{muc_tieu} có {benh[thuoc_tinh]}")
-            break
+        break
 

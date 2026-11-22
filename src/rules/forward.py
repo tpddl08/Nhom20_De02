@@ -30,19 +30,23 @@ def forward_chaining(su_kien, tap_luat):
         key=lambda item:item[1],
         reverse=True
     )[:3]
-
     return top3
 
-if __name__ == "__main__":
-    su_kien = {
-        ("hinh_dang", "hình tròn"),
-        ("mau_vet_benh", "nâu"),
-        ("vi_tri_tren_la", "phiến lá"),
-        ("thoi_tiet", "độ ẩm cao"),
-        ("giai_doan_sinh_truong", None)
-    }
+cac_thuoc_tinh = [
+    "hinh_dang",
+    "mau_vet_benh",
+    "vi_tri_tren_la",
+    "thoi_tiet",
+    "giai_doan_sinh_truong"
+]
 
-    kq = forward_chaining(su_kien, tap_luat)
+print("SUY DIỄN TIẾN")
+su_kien = set()
+for thuoc_tinh in cac_thuoc_tinh:
+    gia_tri = input(f"Nhập {thuoc_tinh}: ").lower()
+    su_kien.add((thuoc_tinh, gia_tri if gia_tri else None))
 
-    print("Kết luận:", kq)
+kq = forward_chaining(su_kien, tap_luat)
+
+print("Ba bệnh có khả năng mắc cao nhất: ", kq)
 

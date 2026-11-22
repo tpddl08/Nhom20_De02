@@ -235,7 +235,7 @@ tap_luat=[
     },
     #22
     {
-        "hinh_dang": "cháy khô",
+        "hinh_dang": "khô",
         "mau_vet_benh": ["vàng nhạt", "vàng"],
         "vi_tri_tren_la": ["phiến lá", "chóp lá"],
         "thoi_tiet": "khô hạn",

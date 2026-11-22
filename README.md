@@ -10,8 +10,15 @@
 | 5 | Trương Tú Tài | 50.01.104.141 |
 | 6 | Lê Thanh Tú | 50.01.104.172 |
 
+Ngoại trừ commit đầu tiên do trưởng nhóm phải tạo dự án trên Github, các commit sau đó, có các thành viên vi phạm Quy ước làm việc không config thông tin trước khi commit dù nhóm trưởng đã nhắc từ trước, các thành viên đó bao gồm:
+- Vũ Đức Huy (huy1608-vu <vuduchuy1608ne@gmail.com>)
+- Mai Giang Đông Gun (PeterTeo-36 <maigiangdonggun@gmail.com>)
+- Trương Tú Tài (ttutai188 <truongtutai188@gmail.com>)
+
+
 ## Hướng dẫn sử dụng code
-Yêu cầu cài đặt Python 3.13 để đảm bảo tương thích với các thư viện. Dưới đây là lệnh sử dụng trong CMD mở từ thư mục của dự án trên Windows 11
+Vui lòng sử dụng Python 3.13 để đảm bảo tương thích với các thư viện. Dưới đây là lệnh sử dụng trong CMD mở từ thư mục của dự án trên Windows 11
+
 ### Bước 1: Tạo môi trường ảo
 ```
 py -3.13 -m venv venv
@@ -26,3 +33,5 @@ venv\Scripts\activate
 ```
 pip install -r requirements.txt
 ```
+
+### Bước 4: Trong Visual Studio Code, tải gói Extention Python, sau đó chạy Python Debugger ở file demo.py ở thư mục gốc hoặc dùng tổ hợp phím Ctrl + F5 

@@ -14,6 +14,4 @@ for i, point in sampledata.iterrows():
     value = int(point["val"])
 
     mapgird[row, col] = value
-    
-print(mapgird)
 

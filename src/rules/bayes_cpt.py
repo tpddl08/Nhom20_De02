@@ -215,6 +215,7 @@ def run_posterior_queries(model: DiscreteBayesianNetwork) -> None:
     print(q3)
 
 
-if __name__ == "__main__":
-    bn_model = build_blast_bayesian_network()
-    run_posterior_queries(bn_model)
+
+print("MẠNG BAYES")
+bn_model = build_blast_bayesian_network()
+run_posterior_queries(bn_model)

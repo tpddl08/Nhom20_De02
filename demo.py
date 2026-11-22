@@ -19,6 +19,9 @@ drone = DRONE(
     mapgird=mapgird
 )
 
+print("CHỨC NĂNG 1")
+print("------------")
+print(mapgird)
 print(f"{'Thuật toán':<20}{'Trạng thái':<20}{'Quãng đường':<20}{'Số lần nạp':<20}{'Thời gian(s)':<20}")
 for name, fn in [("Leo đồi", hill_climbing_search),("Tham lam", greedy_search), ("Beam", beam_search)]:
     t0 = time.perf_counter()
@@ -26,4 +29,14 @@ for name, fn in [("Leo đồi", hill_climbing_search),("Tham lam", greedy_search
     tg = time.perf_counter() - t0
     print(f"{name:<20}{str(kq['success']):<20}{kq['distance']:<20}{kq.get('refilltime', 0):<20}{tg:<20.4f}")
 
+
 #CHỨC NĂNG 2
+print("CHỨC NĂNG 2")
+print("------------")
+sys.path.insert(0, "src/rules")
+from rules import tap_luat
+import forward
+import backward
+import bayes_cpt
+
+
