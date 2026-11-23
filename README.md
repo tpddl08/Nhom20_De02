@@ -10,11 +10,9 @@
 | 5 | Trương Tú Tài | 50.01.104.141 |
 | 6 | Lê Thanh Tú | 50.01.104.172 |
 
-Ngoại trừ commit đầu tiên do trưởng nhóm phải tạo dự án trên Github, các commit sau đó, có các thành viên vi phạm Quy ước làm việc không config thông tin trước khi commit dù nhóm trưởng đã nhắc từ trước, các thành viên đó bao gồm:
-- Vũ Đức Huy (huy1608-vu <vuduchuy1608ne@gmail.com>)
-- Mai Giang Đông Gun (PeterTeo-36 <maigiangdonggun@gmail.com>)
-- Trương Tú Tài (ttutai188 <truongtutai188@gmail.com>)
-
+## Nguồn dữ liệu sử dụng
+- data/sample/maps.csv : dữ liệu mẫu bản đồ mô phỏng do AI cung cấp
+- Dữ liệu dùng để huấn luyện mô hình: https://www.kaggle.com/datasets/anshulm257/rice-disease-dataset/data . Dữ liệu này nhóm chỉ sử dụng 5 lớp để huấn luyện mô hình: Bacterial Leaf Blight, Brown Spot, Healthy Rice Leaf, Leaf Blast, Sheath Blight
 
 ## Hướng dẫn sử dụng code
 Vui lòng sử dụng Python 3.13 để đảm bảo tương thích với các thư viện. Dưới đây là lệnh sử dụng trong CMD mở từ thư mục của dự án trên Windows 11
