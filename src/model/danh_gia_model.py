@@ -29,7 +29,7 @@ MODEL_CONFIG = {
             PROJECT_ROOT, "models", "cnn_tu_thiet_ke.keras"
         ),
         "classes": os.path.join(
-            PROJECT_ROOT, "models", "cnn_classes.json"
+            PROJECT_ROOT, "src", "model" ,"classes.json"
         ),
     },
     "mobilenetv2": {
@@ -37,14 +37,14 @@ MODEL_CONFIG = {
             PROJECT_ROOT, "models", "mobilenetv2.keras"
         ),
         "classes": os.path.join(
-            PROJECT_ROOT, "models", "mobilenetv2_classes.json"
+            PROJECT_ROOT, "src", "model", "classes.json"
         ),
     },
 }
 
 IMG_SIZE = 224
 BATCH_SIZE = 32
-
+DEFAULT_TEST_DIR = os.path.join(PROJECT_ROOT, "data", "sample", "model")
 
 def chuan_hoa_ten(value):
     value = str(value).strip().replace("-", "_")
@@ -121,15 +121,11 @@ def tao_dataset_test(test_dir, classes, img_size, batch_size):
         shuffle=False,
     )
 
-    return dataset.prefetch(tf.data.AUTOTUNE)
+    ten_anh = [os.path.basename(path) for path in dataset.file_paths]
+    return dataset.prefetch(tf.data.AUTOTUNE), ten_anh
 
 
-def danh_gia_mot_model(
-    model_name,
-    test_dir,
-    img_size=IMG_SIZE,
-    batch_size=BATCH_SIZE,
-):
+def danh_gia_mot_model(model_name, test_dir,img_size=IMG_SIZE,batch_size=BATCH_SIZE):
     if model_name not in MODEL_CONFIG:
         raise ValueError(f"Mô hình không hỗ trợ: {model_name}")
 
@@ -142,7 +138,7 @@ def danh_gia_mot_model(
         )
 
     classes = doc_danh_sach_lop(config["classes"])
-    test_dataset = tao_dataset_test(
+    test_dataset, ten_anh = tao_dataset_test(
         test_dir,
         classes,
         img_size,
@@ -170,6 +166,16 @@ def danh_gia_mot_model(
     y_pred = np.argmax(probabilities, axis=1)
     label_indexes = list(range(len(classes)))
 
+    chi_tiet_anh = []
+    for i, (ten, that, doan) in enumerate(zip(ten_anh, y_true, y_pred)):
+        chi_tiet_anh.append({
+            "file": ten,
+            "lop_that": classes[int(that)],
+            "lop_du_doan": classes[int(doan)],
+            "dung": bool(that == doan),
+            "do_tin_cay": float(probabilities[i][doan]),
+    })
+    
     report = classification_report(
         y_true,
         y_pred,
@@ -222,92 +228,84 @@ def danh_gia_mot_model(
         "classes": classes,
         "per_class": per_class,
         "confusion_matrix": cm.tolist(),
+        "predictions": chi_tiet_anh
     }
 
+parser = argparse.ArgumentParser(
+    description="Đánh giá mô hình phân loại bệnh lá lúa"
+)
+parser.add_argument(
+    "--test_dir",
+    default=DEFAULT_TEST_DIR,
+    help="Thư mục ảnh test nằm trong data/sample/model",
+)
+parser.add_argument(
+    "--model",
+    choices=["all", "cnn", "mobilenetv2"],
+    default="all",
+)
+parser.add_argument("--img_size", type=int, default=IMG_SIZE)
+parser.add_argument("--batch_size", type=int, default=BATCH_SIZE)
+parser.add_argument(
+    "--output",
+    default=os.path.join(
+        PROJECT_ROOT,
+        "models",
+        "model_evaluation.json",
+    ),
+)
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Đánh giá mô hình phân loại bệnh lá lúa"
+args = parser.parse_args()
+
+model_names = (
+    ["cnn", "mobilenetv2"]
+    if args.model == "all"
+    else [args.model]
+)
+
+results = {}
+
+for model_name in model_names:
+    print(f"\nĐang đánh giá: {model_name}")
+
+    result = danh_gia_mot_model(
+        model_name,
+        args.test_dir,
+        args.img_size,
+        args.batch_size,
     )
-    parser.add_argument(
-        "--test_dir",
-        required=True,
-        help="Thư mục ảnh test nằm ngoài dự án",
+    results[model_name] = result
+
+    print(f"Accuracy: {result['accuracy']:.4f}")
+    print(
+        f"Macro F1: "
+        f"{result['macro_avg']['f1_score']:.4f}"
     )
-    parser.add_argument(
-        "--model",
-        choices=["all", "cnn", "mobilenetv2"],
-        default="all",
-    )
-    parser.add_argument("--img_size", type=int, default=IMG_SIZE)
-    parser.add_argument("--batch_size", type=int, default=BATCH_SIZE)
-    parser.add_argument(
-        "--output",
-        default=os.path.join(
-            PROJECT_ROOT,
-            "models",
-            "model_evaluation.json",
-        ),
+    print(
+        f"Weighted F1: "
+        f"{result['weighted_avg']['f1_score']:.4f}"
     )
 
-    args = parser.parse_args()
+    print("\nLớp | Precision | Recall | F1 | Support")
 
-    model_names = (
-        ["cnn", "mobilenetv2"]
-        if args.model == "all"
-        else [args.model]
-    )
-
-    results = {}
-
-    for model_name in model_names:
-        print(f"\nĐang đánh giá: {model_name}")
-
-        result = danh_gia_mot_model(
-            model_name,
-            args.test_dir,
-            args.img_size,
-            args.batch_size,
-        )
-        results[model_name] = result
-
-        print(f"Accuracy: {result['accuracy']:.4f}")
+    for class_name, scores in result["per_class"].items():
         print(
-            f"Macro F1: "
-            f"{result['macro_avg']['f1_score']:.4f}"
+            f"{class_name} | "
+            f"{scores['precision']:.4f} | "
+            f"{scores['recall']:.4f} | "
+            f"{scores['f1_score']:.4f} | "
+            f"{scores['support']}"
         )
+
+    print("\nChi tiết từng ảnh:")
+    for item in result["predictions"]:
+        kq = "Đúng" if item["dung"] else "Sai"
         print(
-            f"Weighted F1: "
-            f"{result['weighted_avg']['f1_score']:.4f}"
+            f"{kq} | {item['file']} | "
+            f"{item['lop_that']} | "
+            f"{item['lop_du_doan']} "
+            f"({item['do_tin_cay']:.2%})"
         )
-
-        print("\nLớp | Precision | Recall | F1 | Support")
-
-        for class_name, scores in result["per_class"].items():
-            print(
-                f"{class_name} | "
-                f"{scores['precision']:.4f} | "
-                f"{scores['recall']:.4f} | "
-                f"{scores['f1_score']:.4f} | "
-                f"{scores['support']}"
-            )
-
-        print("\nConfusion matrix:")
-        print(np.asarray(result["confusion_matrix"]))
-
-    output_path = os.path.abspath(args.output)
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-
-    with open(output_path, "w", encoding="utf-8") as file:
-        json.dump(
-            results,
-            file,
-            ensure_ascii=False,
-            indent=2,
-        )
-
-    print(f"\nĐã lưu kết quả tại: {output_path}")
-
-
-if __name__ == "__main__":
-    main()
+    
+    print("\nConfusion matrix:")
+    print(np.asarray(result["confusion_matrix"]))

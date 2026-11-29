@@ -39,4 +39,9 @@ import forward
 import backward
 import bayes_cpt
 
+#CHỨC NĂNG 3
+print("CHỨC NĂNG 3")
+print("------------")
+sys.path.insert(0, "src/model")
+import danh_gia_model
 

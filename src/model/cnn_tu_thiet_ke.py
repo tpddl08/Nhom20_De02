@@ -12,10 +12,10 @@ if SRC_MODEL_DIR not in sys.path:
 from ket_qua_benh import lay_thong_tin
 
 ROOT_DIR = os.path.abspath(os.path.join(SRC_MODEL_DIR, "..", ".."))
-OUT_DIR = r"C:\RiceData\Train"
+DATA_DIR = os.path.join(ROOT_DIR, "data", "train")
 MODEL_DIR = os.path.join(ROOT_DIR, "models")
 MODEL_PATH = os.path.join(MODEL_DIR, "cnn_tu_thiet_ke.keras")
-CLASSES_PATH = os.path.join(MODEL_DIR, "cnn_classes.json")
+CLASSES_PATH = os.path.join(ROOT_DIR, "src", "model" ,"classes.json")
 
 CLASSES = [
     "Bacterial Leaf Blight",
@@ -24,6 +24,7 @@ CLASSES = [
     "Leaf Blast",
     "Sheath Blight",
 ]
+
 IMG_SIZE = 224
 BATCH_SIZE = 32
 EPOCHS = 30
@@ -38,12 +39,12 @@ def ten_thu_muc(ten_lop):
 
 def tai_du_lieu():
     thieu = [c for c in CLASSES
-             if not os.path.isdir(os.path.join(OUT_DIR, ten_thu_muc(c)))]
+             if not os.path.isdir(os.path.join(DATA_DIR, ten_thu_muc(c)))]
     if thieu:
-        raise FileNotFoundError(f"Thiếu thư mục lớp {thieu} trong {OUT_DIR}")
+        raise FileNotFoundError(f"Thiếu thư mục lớp {thieu} trong {DATA_DIR}")
 
     chung = dict(
-        directory=OUT_DIR,
+        directory=DATA_DIR,
         class_names=[ten_thu_muc(c) for c in CLASSES],
         image_size=(IMG_SIZE, IMG_SIZE),
         batch_size=BATCH_SIZE,

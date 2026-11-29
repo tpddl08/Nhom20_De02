@@ -1,29 +1,16 @@
-# Huấn luyện MobileNetV2 (transfer learning) phân loại bệnh lá lúa
-#
-# Đầu vào : Thư mục ảnh ngoài dự án (mặc định: C:\Users\Admin\RiceLeafDataset\Train\<Ten_lop>\*.jpg)
-# Đầu ra  : models/mobilenetv2.keras          (model tốt nhất theo val_accuracy)
-#           models/labels.txt                 (thứ tự lớp dạng text)
-#           models/mobilenetv2_classes.json   (thứ tự lớp dạng JSON)
-#
-# Chạy từ thư mục gốc của dự án:
-#     python src/model/train_mobilenetv2.py --epochs 10 --fine_tune_epochs 10
-# Hoặc chỉ định thư mục ảnh khác:
-#     python src/model/train_mobilenetv2.py --data_dir "C:\Users\Admin\RiceLeafDataset\Train"
-
 import argparse
 import json
 import os
 
 import tensorflow as tf
 from tensorflow import keras
+from ket_qua_benh import lay_thong_tin
 
-# Thư mục gốc dự án (Nhom20_De02) và thư mục lưu model đầu ra
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DEFAULT_DATA_DIR = r"C:\Users\Admin\RiceLeafDataset\Train"
+DEFAULT_DATA_DIR = os.path.join(PROJECT_ROOT, "data", "train")
 MODEL_DIR = os.path.join(PROJECT_ROOT, "models")
 MODEL_PATH = os.path.join(MODEL_DIR, "mobilenetv2.keras")
-LABELS_PATH = os.path.join(MODEL_DIR, "labels.txt")
-CLASSES_JSON_PATH = os.path.join(MODEL_DIR, "mobilenetv2_classes.json")
+CLASSES_JSON_PATH = os.path.join(PROJECT_ROOT, "src", "model","classes.json")
 
 IMG_SIZE = 224
 VAL_SPLIT = 0.2
@@ -33,11 +20,11 @@ SEED = 42
 def doc_tham_so():
     """Đọc tham số dòng lệnh."""
     p = argparse.ArgumentParser()
+    p.add_argument("--image", type=str, default=None)
     p.add_argument(
         "--data_dir",
         type=str,
         default=DEFAULT_DATA_DIR,
-        help="Đường dẫn thư mục chứa các thư mục lớp ảnh huấn luyện (nằm ngoài dự án)",
     )
     p.add_argument("--img_size", type=int, default=IMG_SIZE)
     p.add_argument("--batch_size", type=int, default=32)
@@ -45,41 +32,34 @@ def doc_tham_so():
         "--epochs",
         type=int,
         default=10,
-        help="Số epoch giai đoạn 1 (đóng băng backbone)",
     )
     p.add_argument(
         "--fine_tune_epochs",
         type=int,
         default=10,
-        help="Số epoch giai đoạn 2 (mở các layer cuối)",
     )
     p.add_argument(
         "--fine_tune_at",
         type=int,
         default=100,
-        help="Đóng băng các layer của backbone trước vị trí này",
     )
     p.add_argument(
         "--lr",
         type=float,
         default=1e-3,
-        help="Learning rate giai đoạn 1",
     )
     p.add_argument(
         "--fine_tune_lr",
         type=float,
         default=1e-5,
-        help="Learning rate giai đoạn 2 (fine-tune)",
     )
     return p.parse_args()
 
 
 def nap_du_lieu(data_dir, img_size, batch_size):
-    """Đọc ảnh từ thư mục bên ngoài dự án và chia train/val."""
     if not os.path.isdir(data_dir):
         raise FileNotFoundError(
             f"Không tìm thấy thư mục dữ liệu huấn luyện: {data_dir}\n"
-            "Hãy kiểm tra lại đường dẫn thư mục ảnh nằm ngoài dự án."
         )
 
     chung = dict(
@@ -145,9 +125,31 @@ def tao_callbacks():
         ),
     ]
 
+def du_doan(image_path):
+    """Dự đoán một ảnh, trả về lớp, độ tin cậy và 3 trường từ rules.py."""
+    if not os.path.isfile(MODEL_PATH):
+        raise FileNotFoundError(f"Chưa có mô hình tại {MODEL_PATH}. Hãy huấn luyện trước.")
+    model = keras.models.load_model(MODEL_PATH)
+    with open(CLASSES_JSON_PATH, encoding="utf-8") as f:
+        classes = json.load(f)
+
+    img = keras.utils.load_img(image_path, target_size=(IMG_SIZE, IMG_SIZE))
+    arr = keras.utils.img_to_array(img)[None, ...]
+    probs = model.predict(arr, verbose=0)[0]
+    idx = int(probs.argmax())
+    lop = classes[idx]
+
+    return {
+        "lop_du_doan": lop,
+        "do_tin_cay": float(probs[idx]),
+        **lay_thong_tin(lop),
+    }
 
 def main():
     args = doc_tham_so()
+    if args.image:
+        print(json.dumps(du_doan(args.image), ensure_ascii=False, indent=2))
+        return
     print("TensorFlow:", tf.__version__)
     print("Đọc dữ liệu từ:", args.data_dir)
     os.makedirs(MODEL_DIR, exist_ok=True)
@@ -156,9 +158,6 @@ def main():
         args.data_dir, args.img_size, args.batch_size
     )
     print("Các lớp:", ten_lop)
-
-    with open(LABELS_PATH, "w", encoding="utf-8") as f:
-        f.write("\n".join(ten_lop))
 
     with open(CLASSES_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(ten_lop, f, ensure_ascii=False, indent=2)

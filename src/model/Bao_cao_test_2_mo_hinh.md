@@ -1,29 +1,98 @@
-# Báo cáo thử nghiệm 2 mô hình trên 25 ảnh
+Đang đánh giá: cnn
+Found 25 files belonging to 5 classes.
+2026-11-29 16:35:59.429024: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-29 16:36:00.200604: I tensorflow/core/framework/local_rendezvous.cc:407] Local rendezvous is aborting with status: OUT_OF_RANGE: End of sequence
+Accuracy: 0.4400
+Macro F1: 0.3898
+Weighted F1: 0.3898
 
-| STT | Tên ảnh | Mô hình CNN | Mô hình MobileNetV2 |
-|---:|---|---|---|
-| 1 | `BacLa-ChePhamSinhHocBio.jpg` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 78.37%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Healthy_Rice_Leaf`<br>Điểm tin cậy: 99.10%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>Top 3: `Healthy_Rice_Leaf` (99.10%); `Sheath_Blight` (0.51%); `Brown_Spot` (0.35%)<br>**Kết quả: Sai** |
-| 2 | `BacLa-CongTyCoPhanHoaNongAnGiang.jpg` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 97.89%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 78.94%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (78.94%); `Healthy_Rice_Leaf` (20.42%); `Brown_Spot` (0.45%)<br>**Kết quả: Sai** |
-| 3 | `BacLa-HopTriSummit.jpg` | Lớp: `Bacterial Leaf Blight`<br>Điểm tin cậy: 87.58%<br>`hinh_dang`: `"đường gợn sóng"`<br>`mau_vet_benh`: `["vàng", "nâu bạc"]`<br>`vi_tri_tren_la`: `["mép lá", "mút lá"]`<br>**Kết quả: Đúng** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 94.93%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (94.93%); `Leaf_Blast` (4.06%); `Brown_Spot` (0.98%)<br>**Kết quả: Sai** |
-| 4 | `BacLa-PhanBonCaMau.png` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 93.11%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 99.98%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (99.98%); `Brown_Spot` (0.02%); `Leaf_Blast` (0.00%)<br>**Kết quả: Sai** |
-| 5 | `BacLa-Sataka.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 65.64%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Sai** | Lớp: `Leaf_Blast`<br>Điểm tin cậy: 46.21%<br>`hinh_dang`: `"hình thoi"`<br>`mau_vet_benh`: `"nâu nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Leaf_Blast` (46.21%); `Brown_Spot` (26.35%); `Healthy_Rice_Leaf` (16.24%)<br>**Kết quả: Sai** |
-| 6 | `DaoOn-BaoDongThap.jpg` | Lớp: `Leaf Blast`<br>Điểm tin cậy: 77.64%<br>`hinh_dang`: `"hình thoi"`<br>`mau_vet_benh`: `"nâu nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Brown_Spot`<br>Điểm tin cậy: 95.64%<br>`hinh_dang`: `"hình tròn, sọc ngắn"`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Brown_Spot` (95.64%); `Leaf_Blast` (4.05%); `Bacterial_Leaf_Blight` (0.30%)<br>**Kết quả: Sai** |
-| 7 | `DaoOn-BioVietNam.jpg` | Lớp: `Leaf Blast`<br>Điểm tin cậy: 51.72%<br>`hinh_dang`: `"hình thoi"`<br>`mau_vet_benh`: `"nâu nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 99.55%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (99.55%); `Leaf_Blast` (0.33%); `Brown_Spot` (0.10%)<br>**Kết quả: Sai** |
-| 8 | `DaoOn-BMFE.jpg` | Lớp: `Brown Spot`<br>Điểm tin cậy: 74.11%<br>`hinh_dang`: `["hình tròn", "sọc ngắn"]`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 97.29%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (97.29%); `Brown_Spot` (1.61%); `Healthy_Rice_Leaf` (0.83%)<br>**Kết quả: Sai** |
-| 9 | `DaoOn-QuocVietArgi.jpg` | Lớp: `Brown Spot`<br>Điểm tin cậy: 42.18%<br>`hinh_dang`: `["hình tròn", "sọc ngắn"]`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Brown_Spot`<br>Điểm tin cậy: 99.91%<br>`hinh_dang`: `"hình tròn, sọc ngắn"`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Brown_Spot` (99.91%); `Leaf_Blast` (0.08%); `Sheath_Blight` (0.01%)<br>**Kết quả: Sai** |
-| 10 | `DaoOn-VNBio.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 67.05%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Sai** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 93.94%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (93.94%); `Leaf_Blast` (2.70%); `Healthy_Rice_Leaf` (1.46%)<br>**Kết quả: Sai** |
-| 11 | `DomNau-Agri.VN.jpg` | Lớp: `Brown Spot`<br>Điểm tin cậy: 75.00%<br>`hinh_dang`: `["hình tròn", "sọc ngắn"]`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 67.65%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (67.65%); `Brown_Spot` (22.40%); `Leaf_Blast` (8.85%)<br>**Kết quả: Sai** |
-| 12 | `DomNau-BMFE.jpg` | Lớp: `Brown Spot`<br>Điểm tin cậy: 38.40%<br>`hinh_dang`: `["hình tròn", "sọc ngắn"]`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Brown_Spot`<br>Điểm tin cậy: 90.53%<br>`hinh_dang`: `"hình tròn, sọc ngắn"`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Brown_Spot` (90.53%); `Healthy_Rice_Leaf` (6.15%); `Sheath_Blight` (1.78%)<br>**Kết quả: Đúng** |
-| 13 | `DomNau-Plantix.jpg` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 64.34%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Brown_Spot`<br>Điểm tin cậy: 64.36%<br>`hinh_dang`: `"hình tròn, sọc ngắn"`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Brown_Spot` (64.36%); `Leaf_Blast` (34.52%); `Bacterial_Leaf_Blight` (0.81%)<br>**Kết quả: Đúng** |
-| 14 | `DomNau-SinhHocChauA.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 55.18%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Sai** | Lớp: `Brown_Spot`<br>Điểm tin cậy: 99.15%<br>`hinh_dang`: `"hình tròn, sọc ngắn"`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Brown_Spot` (99.15%); `Leaf_Blast` (0.81%); `Sheath_Blight` (0.04%)<br>**Kết quả: Đúng** |
-| 15 | `DomNau-Titaco.jpg` | Lớp: `Brown Spot`<br>Điểm tin cậy: 65.31%<br>`hinh_dang`: `["hình tròn", "sọc ngắn"]`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Brown_Spot`<br>Điểm tin cậy: 96.38%<br>`hinh_dang`: `"hình tròn, sọc ngắn"`<br>`mau_vet_benh`: `"nâu"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Brown_Spot` (96.38%); `Healthy_Rice_Leaf` (2.05%); `Leaf_Blast` (1.39%)<br>**Kết quả: Đúng** |
-| 16 | `KhoVan-DongThapSenHong.png` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 98.13%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 99.84%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (99.84%); `Leaf_Blast` (0.10%); `Bacterial_Leaf_Blight` (0.05%)<br>**Kết quả: Đúng** |
-| 17 | `KhoVan-Plantix.jpg` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 66.85%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Leaf_Blast`<br>Điểm tin cậy: 45.17%<br>`hinh_dang`: `"hình thoi"`<br>`mau_vet_benh`: `"nâu nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Leaf_Blast` (45.17%); `Sheath_Blight` (43.35%); `Bacterial_Leaf_Blight` (11.45%)<br>**Kết quả: Sai** |
-| 18 | `KhoVan-Plantix-2.jpg` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 59.05%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 99.74%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (99.74%); `Bacterial_Leaf_Blight` (0.23%); `Leaf_Blast` (0.03%)<br>**Kết quả: Đúng** |
-| 19 | `KhoVan-Plantix-3.jpg` | Lớp: `Sheath Blight`<br>Điểm tin cậy: 98.51%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `["lục tối", "xám nhạt"]`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Đúng** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 100.00%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (100.00%); `Leaf_Blast` (0.00%); `Brown_Spot` (0.00%)<br>**Kết quả: Đúng** |
-| 20 | `KhoVan-TongKhoz.jpg` | Lớp: `Leaf Blast`<br>Điểm tin cậy: 55.63%<br>`hinh_dang`: `"hình thoi"`<br>`mau_vet_benh`: `"nâu nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>**Kết quả: Sai** | Lớp: `Sheath_Blight`<br>Điểm tin cậy: 99.22%<br>`hinh_dang`: `"vằn da hổ"`<br>`mau_vet_benh`: `"lục tối, xám nhạt"`<br>`vi_tri_tren_la`: `"phiến lá"`<br>Top 3: `Sheath_Blight` (99.22%); `Healthy_Rice_Leaf` (0.44%); `Bacterial_Leaf_Blight` (0.20%)<br>**Kết quả: Đúng** |
-| 21 | `LaKhoe-Shutterst-2.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 96.90%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Đúng** | Lớp: `Healthy_Rice_Leaf`<br>Điểm tin cậy: 47.61%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>Top 3: `Healthy_Rice_Leaf` (47.61%); `Sheath_Blight` (23.28%); `Leaf_Blast` (14.99%)<br>**Kết quả: Đúng** |
-| 22 | `LaKhoe-Shutterstock.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 99.99%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Đúng** | Lớp: `Healthy_Rice_Leaf`<br>Điểm tin cậy: 99.95%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>Top 3: `Healthy_Rice_Leaf` (99.95%); `Brown_Spot` (0.05%); `Sheath_Blight` (0.00%)<br>**Kết quả: Đúng** |
-| 23 | `LaKhoe-VinsaShop.jpeg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 89.20%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Đúng** | Lớp: `Healthy_Rice_Leaf`<br>Điểm tin cậy: 92.57%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>Top 3: `Healthy_Rice_Leaf` (92.57%); `Brown_Spot` (6.31%); `Leaf_Blast` (0.90%)<br>**Kết quả: Đúng** |
-| 24 | `LuaKhoe-Pxhere.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 96.42%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Đúng** | Lớp: `Healthy_Rice_Leaf`<br>Điểm tin cậy: 99.96%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>Top 3: `Healthy_Rice_Leaf` (99.96%); `Sheath_Blight` (0.03%); `Leaf_Blast` (0.00%)<br>**Kết quả: Đúng** |
-| 25 | `LuaKhoe-VanHoaVaDoiSong.jpg` | Lớp: `Healthy Rice Leaf`<br>Điểm tin cậy: 99.79%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>**Kết quả: Đúng** | Lớp: `Healthy_Rice_Leaf`<br>Điểm tin cậy: 99.29%<br>`hinh_dang`: `""`<br>`mau_vet_benh`: `""`<br>`vi_tri_tren_la`: `""`<br>Top 3: `Healthy_Rice_Leaf` (99.29%); `Brown_Spot` (0.35%); `Sheath_Blight` (0.33%)<br>**Kết quả: Đúng** |
+Lớp | Precision | Recall | F1 | Support
+Bacterial_Leaf_Blight | 0.0000 | 0.0000 | 0.0000 | 5
+Brown_Spot | 0.2857 | 0.4000 | 0.3333 | 5
+Healthy_Rice_Leaf | 0.6000 | 0.6000 | 0.6000 | 5
+Leaf_Blast | 0.5000 | 0.4000 | 0.4444 | 5
+Sheath_Blight | 0.4444 | 0.8000 | 0.5714 | 5
+
+Chi tiết từng ảnh:
+Sai | BacLa-ChePhamSinhHocBio.jpg | Bacterial_Leaf_Blight | Sheath_Blight (99.87%)
+Sai | BacLa-CongTyCoPhanHoaNongAnGiang.jpg | Bacterial_Leaf_Blight | Sheath_Blight (99.85%)
+Sai | BacLa-HopTriSummit.jpg | Bacterial_Leaf_Blight | Leaf_Blast (48.25%)
+Sai | BacLa-PhanBonCaMau.png | Bacterial_Leaf_Blight | Sheath_Blight (99.94%)
+Sai | BacLa-Sataka.jpg | Bacterial_Leaf_Blight | Healthy_Rice_Leaf (44.13%)
+Đúng | DomNau-Agri.VN.jpg | Brown_Spot | Brown_Spot (87.25%)
+Sai | DomNau-BMFE.jpg | Brown_Spot | Sheath_Blight (46.89%)
+Sai | DomNau-Plantix.jpg | Brown_Spot | Sheath_Blight (90.02%)
+Sai | DomNau-SinhHocChauA.jpg | Brown_Spot | Healthy_Rice_Leaf (94.57%)
+Đúng | DomNau-Titaco.jpg | Brown_Spot | Brown_Spot (55.36%)
+Sai | LaKhoe-Shutterst-2.jpg | Healthy_Rice_Leaf | Brown_Spot (76.26%)
+Đúng | LaKhoe-Shutterstock.jpg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (100.00%)
+Sai | LaKhoe-VinsaShop.jpeg | Healthy_Rice_Leaf | Brown_Spot (90.21%)
+Đúng | LuaKhoe-Pxhere.jpg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (99.30%)
+Đúng | LuaKhoe-VanHoaVaDoiSong.jpg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (95.39%)
+Sai | DaoOn-BMFE.jpg | Leaf_Blast | Brown_Spot (57.29%)
+Đúng | DaoOn-BaoDongThap.jpg | Leaf_Blast | Leaf_Blast (86.18%)
+Đúng | DaoOn-BioVietNam.jpg | Leaf_Blast | Leaf_Blast (73.33%)
+Sai | DaoOn-QuocVietArgi.jpg | Leaf_Blast | Brown_Spot (66.37%)
+Sai | DaoOn-VNBio.jpg | Leaf_Blast | Brown_Spot (50.57%)
+Đúng | KhoVan-DongThapSenHong.png | Sheath_Blight | Sheath_Blight (81.59%)
+Đúng | KhoVan-Plantix-2.jpg | Sheath_Blight | Sheath_Blight (68.29%)
+Đúng | KhoVan-Plantix-3.jpg | Sheath_Blight | Sheath_Blight (99.86%)
+Đúng | KhoVan-Plantix.jpg | Sheath_Blight | Sheath_Blight (81.48%)
+Sai | KhoVan-TongKhoz.jpg | Sheath_Blight | Leaf_Blast (85.47%)
+
+Confusion matrix:
+[[0 0 1 1 3]
+ [0 2 1 0 2]
+ [0 2 3 0 0]
+ [0 3 0 2 0]
+ [0 0 0 1 4]]
+
+Đang đánh giá: mobilenetv2
+Found 25 files belonging to 5 classes.
+2026-11-29 16:36:02.113915: I tensorflow/core/framework/local_rendezvous.cc:407] Local rendezvous is aborting with status: OUT_OF_RANGE: End of sequence
+Accuracy: 0.5200
+Macro F1: 0.4060
+Weighted F1: 0.4060
+
+Lớp | Precision | Recall | F1 | Support
+Bacterial_Leaf_Blight | 0.0000 | 0.0000 | 0.0000 | 5
+Brown_Spot | 0.6250 | 1.0000 | 0.7692 | 5
+Healthy_Rice_Leaf | 0.6667 | 0.8000 | 0.7273 | 5
+Leaf_Blast | 0.0000 | 0.0000 | 0.0000 | 5
+Sheath_Blight | 0.4000 | 0.8000 | 0.5333 | 5
+
+Chi tiết từng ảnh:
+Sai | BacLa-ChePhamSinhHocBio.jpg | Bacterial_Leaf_Blight | Healthy_Rice_Leaf (72.98%)
+Sai | BacLa-CongTyCoPhanHoaNongAnGiang.jpg | Bacterial_Leaf_Blight | Healthy_Rice_Leaf (75.64%)
+Sai | BacLa-HopTriSummit.jpg | Bacterial_Leaf_Blight | Sheath_Blight (71.13%)
+Sai | BacLa-PhanBonCaMau.png | Bacterial_Leaf_Blight | Sheath_Blight (96.31%)
+Sai | BacLa-Sataka.jpg | Bacterial_Leaf_Blight | Brown_Spot (33.48%)
+Đúng | DomNau-Agri.VN.jpg | Brown_Spot | Brown_Spot (49.63%)
+Đúng | DomNau-BMFE.jpg | Brown_Spot | Brown_Spot (62.84%)
+Đúng | DomNau-Plantix.jpg | Brown_Spot | Brown_Spot (75.50%)
+Đúng | DomNau-SinhHocChauA.jpg | Brown_Spot | Brown_Spot (96.24%)
+Đúng | DomNau-Titaco.jpg | Brown_Spot | Brown_Spot (96.42%)
+Sai | LaKhoe-Shutterst-2.jpg | Healthy_Rice_Leaf | Sheath_Blight (66.81%)
+Đúng | LaKhoe-Shutterstock.jpg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (98.51%)
+Đúng | LaKhoe-VinsaShop.jpeg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (70.49%)
+Đúng | LuaKhoe-Pxhere.jpg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (95.34%)
+Đúng | LuaKhoe-VanHoaVaDoiSong.jpg | Healthy_Rice_Leaf | Healthy_Rice_Leaf (96.98%)
+Sai | DaoOn-BMFE.jpg | Leaf_Blast | Sheath_Blight (70.92%)
+Sai | DaoOn-BaoDongThap.jpg | Leaf_Blast | Brown_Spot (87.69%)
+Sai | DaoOn-BioVietNam.jpg | Leaf_Blast | Sheath_Blight (77.28%)
+Sai | DaoOn-QuocVietArgi.jpg | Leaf_Blast | Brown_Spot (95.09%)
+Sai | DaoOn-VNBio.jpg | Leaf_Blast | Sheath_Blight (59.56%)
+Đúng | KhoVan-DongThapSenHong.png | Sheath_Blight | Sheath_Blight (92.76%)
+Đúng | KhoVan-Plantix-2.jpg | Sheath_Blight | Sheath_Blight (85.08%)
+Đúng | KhoVan-Plantix-3.jpg | Sheath_Blight | Sheath_Blight (99.78%)
+Sai | KhoVan-Plantix.jpg | Sheath_Blight | Leaf_Blast (46.65%)
+Đúng | KhoVan-TongKhoz.jpg | Sheath_Blight | Sheath_Blight (90.31%)
+
+Confusion matrix:
+[[0 1 2 0 2]
+ [0 5 0 0 0]
+ [0 0 4 0 1]
+ [0 2 0 0 3]
+ [0 0 0 1 4]]
+ 

@@ -224,8 +224,4 @@ venv/
 __pycache__/
 *.pyc
 
-# Dataset & images
-data/
-*.jpg
-*.jpeg
-*.png
+data/train/
