@@ -1,14 +1,10 @@
-# Xử lý, lọc ảnh lá lúa 
-# Nguồn: kaggle.com/datasets/anshulm257/rice-disease-dataset
 import os
 import shutil
-import zipfile
 import tensorflow as tf
 
 
 def read(path):
-    return tf.io.decode_image(tf.io.read_file(path), channels=3,
-                              expand_animations=False)
+    return tf.io.decode_image(tf.io.read_file(path), channels=3,expand_animations=False)
 
 
 def sharp(img):
@@ -24,31 +20,19 @@ def sharp(img):
 
 def main():
     print("TensorFlow:", tf.__version__)
-    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-    zip_path = os.path.join(base, "rice.zip")
-    raw = os.path.join(base, "rice_raw")
-    out_dir = os.path.join(base, "rice_processed")
+    PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    DATA_DIR = os.path.join(PROJECT_ROOT, "data", "sample", "raw")
+    out_dir = os.path.join(PROJECT_ROOT, "data", "sample" ,"train")
 
-    if not os.path.isfile(zip_path):
-        raise FileNotFoundError("Hãy đặt rice.zip vào: " + zip_path)
+    if not os.path.isdir(DATA_DIR):
+        raise FileNotFoundError("Không tìm thấy thư mục ảnh raw: " + DATA_DIR)
 
-    # 1. Giải nén ảnh gốc 
-    shutil.rmtree(raw, ignore_errors=True)
-    with zipfile.ZipFile(zip_path) as z:
-        z.extractall(raw)
-    root = None
-    for r, dirs, _ in os.walk(raw):
-        if "Brown Spot" in dirs:
-            root = r
-            break
-    if root is None:
-        raise RuntimeError("Không tìm thấy thư mục các lớp trong file zip")
 
-    # 2. Lọc + resize 224x224 + lưu, mỗi lớp 600 ảnh
+    # Lọc + resize 224x224 + lưu, mỗi lớp 600 ảnh
     shutil.rmtree(out_dir, ignore_errors=True)
     for c in ["Bacterial Leaf Blight", "Brown Spot", "Healthy Rice Leaf",
               "Leaf Blast", "Sheath Blight"]:
-        folder = os.path.join(root, c)
+        folder = os.path.join(DATA_DIR, c)
         out = os.path.join(out_dir, c.replace(" ", "_"))
         os.makedirs(out, exist_ok=True)
 

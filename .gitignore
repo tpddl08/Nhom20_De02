@@ -224,4 +224,4 @@ venv/
 __pycache__/
 *.pyc
 
-data/train/
+data/sample/train/

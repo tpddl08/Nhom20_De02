@@ -12,7 +12,7 @@ if SRC_MODEL_DIR not in sys.path:
 from ket_qua_benh import lay_thong_tin
 
 ROOT_DIR = os.path.abspath(os.path.join(SRC_MODEL_DIR, "..", ".."))
-DATA_DIR = os.path.join(ROOT_DIR, "data", "train")
+DATA_DIR = os.path.join(ROOT_DIR, "data", "sample", "train")
 MODEL_DIR = os.path.join(ROOT_DIR, "models")
 MODEL_PATH = os.path.join(MODEL_DIR, "cnn_tu_thiet_ke.keras")
 CLASSES_PATH = os.path.join(ROOT_DIR, "src", "model" ,"classes.json")
@@ -69,6 +69,8 @@ def xay_dung_mo_hinh(so_lop):
         keras.layers.Rescaling(1.0 / 255),
         keras.layers.RandomFlip("horizontal_and_vertical"),
         keras.layers.RandomRotation(0.1),
+        keras.layers.RandomZoom(0.1),
+        keras.layers.RandomBrightness(factor=0.2, value_range=(0,1)),
 
         keras.layers.Conv2D(32, 3, activation="relu"),
         keras.layers.MaxPooling2D(),
@@ -77,7 +79,7 @@ def xay_dung_mo_hinh(so_lop):
         keras.layers.Conv2D(128, 3, activation="relu"),
         keras.layers.MaxPooling2D(),
 
-        keras.layers.Flatten(),
+        keras.layers.GlobalAveragePooling2D(),
         keras.layers.Dense(128, activation="relu"),
         keras.layers.Dropout(0.5),
         keras.layers.Dense(so_lop, activation="softmax"),

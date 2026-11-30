@@ -7,7 +7,7 @@ from tensorflow import keras
 from ket_qua_benh import lay_thong_tin
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DEFAULT_DATA_DIR = os.path.join(PROJECT_ROOT, "data", "train")
+DEFAULT_DATA_DIR = os.path.join(PROJECT_ROOT, "data", "sample","train")
 MODEL_DIR = os.path.join(PROJECT_ROOT, "models")
 MODEL_PATH = os.path.join(MODEL_DIR, "mobilenetv2.keras")
 CLASSES_JSON_PATH = os.path.join(PROJECT_ROOT, "src", "model","classes.json")
@@ -97,6 +97,7 @@ def xay_model(so_lop, img_size):
             keras.layers.RandomFlip("horizontal_and_vertical"),
             keras.layers.RandomRotation(0.1),
             keras.layers.RandomZoom(0.1),
+            keras.layers.RandomBrightness(factor=0.2),
         ],
         name="augmentation",
     )
