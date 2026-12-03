@@ -11,7 +11,6 @@ with open(ROOT/"src"/"model"/"classes.json", encoding="utf-8") as f:
 
 model=load_model(ROOT/"models"/"cnn_tu_thiet_ke.keras")
 
-
 def main():
     sl.text("Vui lòng tải ảnh lên để nhận diện bệnh!")
     file = sl.file_uploader("Tải ảnh lên", type=["png","jpg","jpeg"])
@@ -30,7 +29,25 @@ def main():
 
             sl.write(lop_du_doan)
             sl.write(do_tin_cay)
+    
+            # Cảnh báo khi kết quả chưa rõ ràng
+            if do_tin_cay < 0.5:
+                sl.warning("Mô hình không chắc đây là bệnh nào nên kết quả có thể sai sót. Bạn thử chụp lại lá rõ hơn, hoặc hỏi thêm cán bộ khuyến nông.")
 
+            # Top 3 bệnh có xác suất cao nhất
+            top3_idx = numpy.argsort(kq)[::-1][:3]
+            sl.subheader("Top 3 bệnh có khả năng cao nhất")
+            for i, idx in enumerate(top3_idx, start=1):
+                ten_benh = classes[idx]
+                xac_suat = float(kq[idx])
+                sl.write(f"**{i}. {ten_benh}** — {xac_suat * 100:.2f}%")
+                sl.progress(xac_suat)
+
+            sl.caption("Kết quả chỉ để tham khảo.")
+
+
+if __name__ == "__main__":
+    main()
 
 
 
