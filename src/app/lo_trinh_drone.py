@@ -1,18 +1,14 @@
-import importlib
 import time
 import streamlit as sl
 from drone import DRONE
 from hill_climbing import hill_climbing_search
+import matplotlib
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgb
 
-
-def lay_ban_do(map_id="map02"):
-    map_mod = importlib.import_module("map")
-    df = map_mod.rf
-    filtered = df[df["mapid"] == map_id]
-    grid = map_mod.numpy.zeros((map_mod.mapsize, map_mod.mapsize), dtype=int)
-    for _, point in filtered.iterrows():
-        grid[int(point["row"]), int(point["col"])] = int(point["val"])
-    return grid, sorted(df["mapid"].dropna().unique().tolist())
+import danh_dau_o_benh
+from danh_dau_o_benh import MAU_O
 
 
 def dinh_dang_buoc_order(order, step_idx, total_steps, ket_qua):
@@ -28,18 +24,35 @@ def dinh_dang_buoc_order(order, step_idx, total_steps, ket_qua):
         "thong_bao": ket_qua.get("message"),
     }
 
+def ve_buoc(grid, da_di, tong_buoc):
+    anh = np.array([
+        [to_rgb(MAU_O.get(int(v), "#ffffff")) for v in hang]
+        for hang in grid
+    ])
+    fig, ax = plt.subplots(figsize=(6, 6))
+    ax.imshow(anh)
+    if da_di:
+        hang = [p[0] for p in da_di]
+        cot = [p[1] for p in da_di]
+        ax.plot(cot, hang, color="#1d4ed8", linewidth=2)
+        ax.scatter([cot[-1]], [hang[-1]], s=160, color="red", marker="X", zorder=3)
+    ax.set_title(f"Bước {len(da_di)}/{tong_buoc}")
+    ax.axis("off")
+    return fig
 
 def main():
+    sl.caption("Mỗi lần thay đổi bản đồ phải bấm 'Áp dụng' -> 'Lập lộ trình' -> 'Chạy hoạt ảnh' để lấy dữ liệu mới nhất!")
+    grid = danh_dau_o_benh.main()
     sl.subheader("Lập và hiển thị lộ trình drone")
-
+    if grid is None:
+        return
+    sl.divider()
+    if "drone_grid" not in sl.session_state:
+        sl.session_state.drone_grid = None
     if "drone_result" not in sl.session_state:
         sl.session_state.drone_result = None
     if "drone_map" not in sl.session_state:
         sl.session_state.drone_map = None
-
-    grid_mac_dinh, ds_map = lay_ban_do("map02")
-    map_chon = sl.selectbox("Chọn bản đồ", ds_map if ds_map else ["map02"])
-    grid, _ = lay_ban_do(map_chon)
 
     max_r = int(grid.shape[0]) - 1
     max_c = int(grid.shape[1]) - 1
@@ -78,7 +91,7 @@ def main():
             random_restarts=int(random_restarts),
             seed=int(seed),
         )
-        sl.session_state.drone_map = grid
+        sl.session_state.drone_map = grid.copy()
         sl.session_state.drone_result = ket_qua
 
     ket_qua = sl.session_state.drone_result
@@ -95,19 +108,24 @@ def main():
         sl.info("Lộ trình trống.")
         return
 
-    step_num = sl.slider("Bước hiện tại", min_value=1, max_value=len(order), value=1)
-    auto_play = sl.checkbox("Tự động chạy từng bước")
+    order_len = len(order)
+    buoc = sl.number_input("Bước hiện tại", min_value=1, max_value=order_len, value=1, step=1)
     delay = sl.number_input("Độ trễ mỗi bước (giây)", min_value=0.1, max_value=5.0, value=0.5, step=0.1)
 
-    khung_hien_thi = sl.empty()
+    khung_anh = sl.empty()
     khung_chi_so = sl.empty()
+    grid_lo_trinh = sl.session_state.drone_map
 
-    if auto_play:
-        for idx in range(len(order)):
-            khung_hien_thi.write(f"Đang chạy bước {idx + 1}/{len(order)} — Điểm: {order[idx]}")
-            khung_chi_so.json(dinh_dang_buoc_order(order, idx, len(order), ket_qua))
+    if sl.button("Chạy hoạt ảnh"):
+        for idx in range(order_len):
+            fig = ve_buoc(grid_lo_trinh, order[: idx + 1], order_len)
+            khung_anh.pyplot(fig)
+            plt.close(fig)
+            # khung_chi_so.json(dinh_dang_buoc_order(order, idx, order_len, ket_qua))
             time.sleep(delay)
     else:
-        idx = step_num - 1
-        khung_hien_thi.write(f"Hiển thị bước {step_num}/{len(order)} — Điểm: {order[idx]}")
-        khung_chi_so.json(dinh_dang_buoc_order(order, idx, len(order), ket_qua))
+        idx = int(buoc) - 1
+        fig = ve_buoc(grid_lo_trinh, order[: idx + 1], order_len)
+        khung_anh.pyplot(fig)
+        plt.close(fig)
+        #khung_chi_so.json(dinh_dang_buoc_order(order, idx, order_len, ket_qua))

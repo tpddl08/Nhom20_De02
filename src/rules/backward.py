@@ -1,11 +1,18 @@
 from rules import tap_luat
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+with open(ROOT/"data"/"sample"/"la.json", encoding="utf-8") as f:
+    mau = json.load(f)
+
 cac_thuoc_tinh = [
     "hinh_dang",
     "mau_vet_benh",
     "vi_tri_tren_la",
     "thoi_tiet",
     "giai_doan_sinh_truong",
-    "khuyen_nghi_xu_ly"
+    "khuyen_nghi_xu_ly",
+    "nguon"
 ]
 
 def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
@@ -32,15 +39,17 @@ def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
                 continue
             gia_tri_luat = luat[thuoc_tinh]
 
-            hoi = input(
-                f"Nhập {thuoc_tinh} của cây lúa: "
-            ).lower()
+            hoi = mau.get(thuoc_tinh, "").lower()
+            print(f"Nhập {thuoc_tinh} của cây lúa: {hoi}")
 
             if hoi.lower() in ["không xác định",""]:
                 continue
 
-            if hoi == gia_tri_luat:
-                dem+=1
+            if isinstance(gia_tri_luat, list):
+                if hoi in gia_tri_luat:
+                    dem += 1
+            elif hoi == gia_tri_luat:
+                dem += 1
 
     if(dem>2):
         ket_qua = True
@@ -51,9 +60,10 @@ def backward_chaining(muc_tieu, su_kien, tap_luat, cache=None, dang_xet=None):
     return ket_qua, dem
 
 
-print("SUY DIỄN LÙI")
+print("\n","SUY DIỄN LÙI")
 su_kien = set()
-muc_tieu = input("Bệnh cần hỏi: ").lower()
+muc_tieu = mau["benh"].lower()
+print(f"Bệnh cần hỏi: {muc_tieu}")
 ket_qua,dem = backward_chaining(muc_tieu, su_kien, tap_luat)
 
 if(ket_qua):

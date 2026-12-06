@@ -146,7 +146,7 @@ def danh_gia_mot_model(model_name, test_dir,img_size=IMG_SIZE,batch_size=BATCH_S
     )
 
     model = keras.models.load_model(model_path)
-
+    model.summary()
     y_true = np.concatenate(
         [labels.numpy() for _, labels in test_dataset],
         axis=0,

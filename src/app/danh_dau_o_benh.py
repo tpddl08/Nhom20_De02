@@ -80,7 +80,7 @@ def main():
         sl.success(thong_bao)
 
     sl.write("Chọn ô trên lưới, chọn thao tác rồi bấm **Áp dụng**.")
-    sl.caption("Hàng/cột: 0–20. Kéo thanh cuộn ngang để xem các cột còn lại.")
+    sl.caption("Hàng/cột: 0-20. Kéo thanh cuộn ngang để xem các cột còn lại.")
     sl.markdown(
         "🟩 0: Khỏe/trống · 🟦 1: Trạm nạp · ⬛ 2: Vật cản · "
         "🟨 -1: Mức 1 · 🟧 -2: Mức 2 · 🟥 -3: Mức 3"
@@ -124,25 +124,5 @@ def main():
         if sl.button("Khôi phục bản đồ gốc", key="dd_khoi_phuc"):
             luu_thay_doi(map_id, grid_goc, "Đã khôi phục bản đồ gốc.")
 
-    sl.markdown("### Thống kê ô bệnh")
-    for muc, cot in zip([1, 2, 3], sl.columns(3)):
-        cot.metric(f"Bệnh mức {muc}", int(np.count_nonzero(grid == -muc)))
-
-    danh_sach = [
-        {"Hàng": int(r), "Cột": int(c), "Mức bệnh": -int(grid[r, c])}
-        for r, c in np.argwhere(np.isin(grid, [-1, -2, -3]))
-    ]
-    with sl.expander("Danh sách ô bệnh"):
-        sl.dataframe(
-            pd.DataFrame(danh_sach, columns=["Hàng", "Cột", "Mức bệnh"]),
-            hide_index=True, width="stretch"
-        )
-
-    sl.caption("Chỉ lưu trong phiên; tải lại trang có thể mất thay đổi.")
+    sl.caption("Chỉ lưu trong phiên, tải lại trang có thể mất thay đổi.")
     return grid.copy()
-
-
-if __name__ == "__main__":
-    sl.set_page_config(page_title="Đánh dấu ô bệnh", layout="wide")
-    sl.title("BÁC SĨ LÚA — ĐÁNH DẤU Ô BỆNH")
-    main()

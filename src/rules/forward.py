@@ -1,4 +1,8 @@
+import json
+from pathlib import Path
 from rules import tap_luat
+ROOT = Path(__file__).resolve().parents[2]
+
 def forward_chaining(su_kien, tap_luat):
     # Sao chép để không thay đổi dữ liệu đầu vào
     cac_su_kien = set(su_kien)
@@ -40,10 +44,14 @@ cac_thuoc_tinh = [
     "giai_doan_sinh_truong"
 ]
 
-print("SUY DIỄN TIẾN")
+
+print("\n","SUY DIỄN TIẾN")
+with open(ROOT/"data"/"sample"/"la.json", encoding="utf-8") as f:
+    mau = json.load(f)
 su_kien = set()
 for thuoc_tinh in cac_thuoc_tinh:
-    gia_tri = input(f"Nhập {thuoc_tinh}: ").lower()
+    gia_tri = mau.get(thuoc_tinh, "").lower()
+    print(f"Nhập {thuoc_tinh}: {gia_tri}")
     su_kien.add((thuoc_tinh, gia_tri if gia_tri else None))
 
 kq = forward_chaining(su_kien, tap_luat)
